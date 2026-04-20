@@ -1,0 +1,1 @@
+"""RabbitMQ Consumer Framework for Python 3.14t"""

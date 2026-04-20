@@ -1,0 +1,45 @@
+# RabbitMQ 消费者框架配置 (TOML 格式)
+
+[rabbitmq]
+url = "amqp://guest:guest@localhost/"
+heartbeat = 60
+connection_attempts = 3
+retry_delay = 5
+
+[framework]
+log_level = "INFO"
+log_file = "consumer.log"
+
+# 队列列表
+[[queues]]
+name = "image_resize_queue"
+mode = "cpu_intensive"
+consumer_script = "user_scripts.image_processor"
+consumer_function = "process_image"
+prefetch_count = 10
+thread_pool_size = 4
+auto_ack = false
+retry_on_error = true
+max_retries = 3
+
+[[queues]]
+name = "api_request_queue"
+mode = "io_intensive"
+consumer_script = "user_scripts.api_caller"
+consumer_function = "call_external_api"
+prefetch_count = 100
+thread_pool_size = 8
+auto_ack = false
+retry_on_error = true
+max_retries = 3
+
+[[queues]]
+name = "ml_inference_queue"
+mode = "hybrid"
+consumer_script = "user_scripts.data_calculator"
+consumer_function = "run_inference"
+prefetch_count = 5
+thread_pool_size = 2
+auto_ack = false
+retry_on_error = true
+max_retries = 3
